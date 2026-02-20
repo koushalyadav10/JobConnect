@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect – Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">Job<span>Connect</span></a>
+      <div class="nav-links">
+        <a href="index.html">Jobs</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="admin.html">Post Jobs</a>
+        <div class="user-menu" id="userMenu">
+          <span class="user-name" id="navUserName"></span>
+          <button class="btn btn-outline" onclick="logout()">Logout</button>
+        </div>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle">&#9776;</button>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <!-- Login Prompt -->
+      <div class="login-prompt hidden" id="loginPrompt">
+        <h2>Please login to view your dashboard</h2>
+        <a href="login.html" class="btn btn-primary">Login Now</a>
+      </div>
+
+      <!-- Profile Summary -->
+      <div class="dashboard-grid" id="dashboardContent">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatar">U</div>
+          <h2 id="profileName">User</h2>
+          <p class="profile-email" id="profileEmail">user@example.com</p>
+          <div class="profile-details">
+            <div class="profile-detail">
+              <span class="label">Skills</span>
+              <div id="profileSkills" class="skill-tags"></div>
+            </div>
+            <div class="profile-detail">
+              <span class="label">Education</span>
+              <span id="profileEducation"></span>
+            </div>
+            <div class="profile-detail">
+              <span class="label">Location</span>
+              <span id="profileLocation"></span>
+            </div>
+            <div class="profile-detail">
+              <span class="label">Experience</span>
+              <span id="profileExperience"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-main">
+          <!-- Stats -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <span class="stat-number" id="statApplied">0</span>
+              <span class="stat-label">Applied Jobs</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="statRecommended">0</span>
+              <span class="stat-label">Recommended</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="statEmails">0</span>
+              <span class="stat-label">Notifications</span>
+            </div>
+          </div>
+
+          <!-- Recommended Jobs -->
+          <h3 class="subsection-title">Recommended Jobs</h3>
+          <div class="job-list" id="dashRecommended"></div>
+
+          <!-- Applied Jobs -->
+          <h3 class="subsection-title">Applied Jobs</h3>
+          <div class="job-list" id="dashApplied">
+            <p class="empty-state">You haven't applied to any jobs yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email Notification Simulation Panel -->
+  <div class="email-panel" id="emailPanel">
+    <div class="email-panel-header" onclick="toggleEmailPanel()">
+      <span>Email Notifications</span>
+      <span class="email-badge" id="emailBadge">0</span>
+    </div>
+    <div class="email-panel-body hidden" id="emailPanelBody">
+      <div id="emailList"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 JobConnect. Smart Job & Opportunity Platform.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>

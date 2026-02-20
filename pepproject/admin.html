@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect – Admin / Company Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">Job<span>Connect</span></a>
+      <div class="nav-links">
+        <a href="index.html">Jobs</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html" class="active">Post Jobs</a>
+        <div class="user-menu" id="userMenu">
+          <span class="user-name" id="navUserName"></span>
+          <button class="btn btn-outline" onclick="logout()">Logout</button>
+        </div>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle">&#9776;</button>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="admin-grid">
+        <!-- Post Job Form -->
+        <div class="admin-form-card">
+          <h2>Post a New Job</h2>
+          <form id="postJobForm" onsubmit="handlePostJob(event)">
+            <div class="form-group">
+              <label>Job Title</label>
+              <input type="text" id="jobTitle" required placeholder="e.g., Frontend Developer">
+            </div>
+            <div class="form-group">
+              <label>Company Name</label>
+              <input type="text" id="jobCompany" required placeholder="e.g., TechCorp">
+            </div>
+            <div class="form-group">
+              <label>Required Skills (comma separated)</label>
+              <input type="text" id="jobSkills" required placeholder="e.g., JavaScript, React, CSS">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="jobLocation" required placeholder="e.g., Mumbai">
+              </div>
+              <div class="form-group">
+                <label>Experience Required (years)</label>
+                <input type="number" id="jobExperience" required min="0" max="20" placeholder="e.g., 2">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Min Salary (LPA)</label>
+                <input type="number" id="jobSalaryMin" required min="0" placeholder="e.g., 5">
+              </div>
+              <div class="form-group">
+                <label>Max Salary (LPA)</label>
+                <input type="number" id="jobSalaryMax" required min="0" placeholder="e.g., 12">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Job Description</label>
+              <textarea id="jobDescription" rows="4" placeholder="Describe the role..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Post Job</button>
+          </form>
+        </div>
+
+        <!-- Manage Jobs -->
+        <div class="admin-manage">
+          <h2>Manage Job Postings</h2>
+          <div id="adminJobList">
+            <p class="empty-state">No jobs posted yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Applicants Modal -->
+  <div class="modal hidden" id="applicantsModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeApplicantsModal()">&times;</button>
+      <h2 id="applicantsTitle">Applicants</h2>
+      <div id="applicantsList"></div>
+    </div>
+  </div>
+
+  <!-- Email Notification Simulation Panel -->
+  <div class="email-panel" id="emailPanel">
+    <div class="email-panel-header" onclick="toggleEmailPanel()">
+      <span>Email Notifications</span>
+      <span class="email-badge" id="emailBadge">0</span>
+    </div>
+    <div class="email-panel-body hidden" id="emailPanelBody">
+      <div id="emailList"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 JobConnect. Smart Job & Opportunity Platform.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      renderAdminJobs();
+      updateAuthUI();
+    });
+  </script>
+</body>
+</html>

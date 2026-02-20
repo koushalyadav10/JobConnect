@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect – Login / Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">Job<span>Connect</span></a>
+      <div class="nav-links">
+        <a href="index.html">Jobs</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html">Post Jobs</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle">&#9776;</button>
+    </div>
+  </nav>
+
+  <section class="auth-section">
+    <div class="auth-container">
+      <!-- Login Form -->
+      <div class="auth-card" id="loginCard">
+        <h2>Welcome Back</h2>
+        <p class="auth-subtitle">Login to your account</p>
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="loginEmail" required placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" required placeholder="Min 6 characters">
+          </div>
+          <div class="form-error hidden" id="loginError"></div>
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+      </div>
+
+      <!-- Signup Form -->
+      <div class="auth-card hidden" id="signupCard">
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Join JobConnect today</p>
+        <form id="signupForm" onsubmit="handleSignup(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="signupName" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="signupEmail" required placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="signupPassword" required placeholder="Min 6 characters">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Skills (comma separated)</label>
+              <input type="text" id="signupSkills" required placeholder="JavaScript, React, Node.js">
+            </div>
+            <div class="form-group">
+              <label>Education</label>
+              <input type="text" id="signupEducation" required placeholder="B.Tech in CS">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" id="signupLocation" required placeholder="Mumbai">
+            </div>
+            <div class="form-group">
+              <label>Experience (years)</label>
+              <input type="number" id="signupExperience" required min="0" max="40" placeholder="2">
+            </div>
+          </div>
+          <div class="form-error hidden" id="signupError"></div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 JobConnect. Smart Job & Opportunity Platform.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      if (window.location.hash === '#signup') showSignup();
+    });
+  </script>
+</body>
+</html>

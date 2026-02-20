@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect – Smart Job & Opportunity Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">Job<span>Connect</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Jobs</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html">Post Jobs</a>
+        <div class="auth-links" id="authLinks">
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="login.html#signup" class="btn btn-primary">Sign Up</a>
+        </div>
+        <div class="user-menu hidden" id="userMenu">
+          <span class="user-name" id="navUserName"></span>
+          <button class="btn btn-outline" onclick="logout()">Logout</button>
+        </div>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Find Your <span class="highlight">Dream Job</span></h1>
+      <p>Smart matching powered by your skills, experience, and preferences</p>
+      <div class="search-box">
+        <input type="text" id="heroSearch" placeholder="Search by job title or skill..." onkeyup="handleSearch(this.value)">
+        <button class="btn btn-primary" onclick="handleSearch(document.getElementById('heroSearch').value)">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recommended Jobs Section -->
+  <section class="section recommended-section hidden" id="recommendedSection">
+    <div class="container">
+      <h2 class="section-title">Recommended Jobs for You</h2>
+      <p class="section-subtitle">Based on your skills, location, and experience</p>
+      <div class="job-grid" id="recommendedJobs"></div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="section">
+    <div class="container">
+      <div class="filters-bar">
+        <h3>Filter Jobs</h3>
+        <div class="filter-group">
+          <select id="filterLocation" onchange="applyFilters()">
+            <option value="">All Locations</option>
+          </select>
+          <select id="filterExperience" onchange="applyFilters()">
+            <option value="">All Experience</option>
+            <option value="0-1">0-1 years</option>
+            <option value="1-3">1-3 years</option>
+            <option value="3-5">3-5 years</option>
+            <option value="5+">5+ years</option>
+          </select>
+          <select id="filterSalary" onchange="applyFilters()">
+            <option value="">All Salaries</option>
+            <option value="0-5">0 - 5 LPA</option>
+            <option value="5-10">5 - 10 LPA</option>
+            <option value="10-20">10 - 20 LPA</option>
+            <option value="20+">20+ LPA</option>
+          </select>
+          <button class="btn btn-outline" onclick="clearFilters()">Clear</button>
+        </div>
+      </div>
+
+      <!-- Job Listings -->
+      <h2 class="section-title" id="jobsTitle">All Jobs</h2>
+      <div class="job-grid" id="allJobs"></div>
+      <p class="no-results hidden" id="noResults">No jobs found matching your criteria.</p>
+    </div>
+  </section>
+
+  <!-- Email Notification Simulation Panel -->
+  <div class="email-panel" id="emailPanel">
+    <div class="email-panel-header" onclick="toggleEmailPanel()">
+      <span>Email Notifications</span>
+      <span class="email-badge" id="emailBadge">0</span>
+    </div>
+    <div class="email-panel-body hidden" id="emailPanelBody">
+      <div id="emailList"></div>
+    </div>
+  </div>
+
+  <!-- Job Detail Modal -->
+  <div class="modal hidden" id="jobModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 JobConnect. Smart Job & Opportunity Platform.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      renderAllJobs();
+      renderRecommendedJobs();
+      populateLocationFilter();
+      updateAuthUI();
+    });
+  </script>
+</body>
+</html>
